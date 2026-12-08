@@ -1,0 +1,19 @@
+{
+  "name": "math-bouncer",
+  "version": "0.1.0",
+  "description": "Verify mathematical derivations, domain assumptions, SI dimensional balance, singularity limits, and Python reference implementations without eval() or mandatory third-party packages.",
+  "author": {
+    "name": "Himanshu Tripathi"
+  },
+  "repository": "https://github.com/himanshu5trpth/math-bouncer",
+  "license": "MIT",
+  "keywords": [
+    "ai-agent-skill",
+    "symbolic-verification",
+    "dimensional-analysis",
+    "latex-math",
+    "counterexample-search",
+    "scientific-computing",
+    "mathcheck"
+  ]
+}

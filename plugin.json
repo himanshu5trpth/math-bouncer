@@ -1,0 +1,18 @@
+{
+  "name": "math-bouncer",
+  "displayName": "Math Bouncer",
+  "version": "0.1.0",
+  "description": "Velvet-rope Sigma doorman checking mathematical derivations, domain assumptions, SI dimensional balance, singularity limits, and Python reference implementations with zero eval() and zero mandatory dependencies.",
+  "author": {
+    "name": "Himanshu Tripathi"
+  },
+  "homepage": "https://github.com/himanshu5trpth/math-bouncer",
+  "repository": "https://github.com/himanshu5trpth/math-bouncer",
+  "license": "MIT",
+  "logo": "assets/logo.png",
+  "suggestedPrompts": [
+    "Run /mathcheck on my derivation steps and flag any missing denominator or sign assumptions",
+    "Check SI unit balance for my physics equation with --units-map",
+    "Generate a dark-mode HTML Derivation Proof Receipt for examples/paper-derivation/bad_derivation.json"
+  ]
+}

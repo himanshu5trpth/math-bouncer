@@ -1,0 +1,18 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "math-bouncer-marketplace",
+  "owner": {
+    "name": "Himanshu Tripathi"
+  },
+  "metadata": {
+    "description": "Install Math Bouncer (/mathcheck) directly from GitHub.",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "math-bouncer",
+      "source": "./",
+      "description": "Verify mathematical derivations, domain assumptions, SI dimensional balance, singularity limits, and Python reference implementations without eval()."
+    }
+  ]
+}

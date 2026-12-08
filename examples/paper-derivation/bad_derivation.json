@@ -1,0 +1,45 @@
+{
+  "title": "Sloppy Manuscript Derivation (4 classic errors)",
+  "assumptions": [],
+  "units_map": {
+    "F": "N",
+    "m": "kg",
+    "v": "m/s"
+  },
+  "steps": [
+    {
+      "id": "S01",
+      "title": "Unguarded rational cancellation (x = 1 pole dropped)",
+      "lhs": "(x^2 - 1) / (x - 1)",
+      "rhs": "x + 1",
+      "kind": "identity"
+    },
+    {
+      "id": "S02",
+      "title": "Principal square root branch slip over reals",
+      "lhs": "sqrt(x^2)",
+      "rhs": "x",
+      "kind": "identity"
+    },
+    {
+      "id": "S03",
+      "title": "Freshman logarithm linearity fallacy",
+      "lhs": "log(a + b)",
+      "rhs": "log(a) + log(b)",
+      "assumptions": ["a > 0", "b > 0"],
+      "kind": "identity"
+    },
+    {
+      "id": "S04",
+      "title": "Force-momentum dimensional mismatch",
+      "lhs": "F",
+      "rhs": "m * v",
+      "kind": "definition",
+      "units": {
+        "F": "N",
+        "m": "kg",
+        "v": "m/s"
+      }
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "math-bouncer-marketplace",
+  "owner": {
+    "name": "Himanshu Tripathi"
+  },
+  "plugins": [
+    {
+      "name": "math-bouncer",
+      "source": "./",
+      "description": "Velvet-rope Sigma doorman checking mathematical derivations, domain assumptions, SI dimensional balance, singularity limits, and Python reference implementations with zero eval()."
+    }
+  ]
+}

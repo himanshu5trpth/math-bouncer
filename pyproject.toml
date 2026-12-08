@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "math-bouncer"
+version = "0.1.0"
+description = "Verify mathematical derivations, domain assumptions, SI dimensions, singularity limits, and Python reference code without eval or external dependencies."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+authors = [{ name = "Himanshu Tripathi" }]
+keywords = ["symbolic-verification", "dimensional-analysis", "latex-math", "counterexample-search", "scientific-computing", "ai-agent-skill"]
+
+[project.optional-dependencies]
+symbolic = ["sympy>=1.12"]
+units = ["pint>=0.23"]
+
+[project.urls]
+Homepage = "https://github.com/himanshu5trpth/math-bouncer"
+Repository = "https://github.com/himanshu5trpth/math-bouncer"
+
+[project.scripts]
+mathcheck = "mathcheck:main"
+
+[tool.setuptools]
+package-dir = { "" = "math-bouncer/scripts" }
+py-modules = ["mathcheck"]
+packages = ["engine"]

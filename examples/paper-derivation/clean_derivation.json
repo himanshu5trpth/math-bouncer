@@ -1,0 +1,50 @@
+{
+  "title": "Guarded Manuscript Derivation (explicit domain + consistent SI units)",
+  "assumptions": ["x != 1", "r >= 0", "a > 0", "b > 0"],
+  "units_map": {
+    "F": "N",
+    "m": "kg",
+    "a_acc": "m/s^2"
+  },
+  "reference_impl": "reference_impl.py",
+  "reference_func": "kinetic_energy",
+  "reference_formula": "0.5 * m * v^2",
+  "steps": [
+    {
+      "id": "S01",
+      "title": "Guarded rational cancellation away from pole",
+      "lhs": "(x^2 - 1) / (x - 1)",
+      "rhs": "x + 1",
+      "assumptions": ["x != 1"],
+      "kind": "identity"
+    },
+    {
+      "id": "S02",
+      "title": "Non-negative principal square root simplification",
+      "lhs": "sqrt(r^2)",
+      "rhs": "r",
+      "assumptions": ["r >= 0"],
+      "kind": "identity"
+    },
+    {
+      "id": "S03",
+      "title": "Valid positive-domain product logarithm",
+      "lhs": "log(a * b)",
+      "rhs": "log(a) + log(b)",
+      "assumptions": ["a > 0", "b > 0"],
+      "kind": "identity"
+    },
+    {
+      "id": "S04",
+      "title": "Newton second law dimensional consistency",
+      "lhs": "F",
+      "rhs": "m * a_acc",
+      "kind": "definition",
+      "units": {
+        "F": "N",
+        "m": "kg",
+        "a_acc": "m/s^2"
+      }
+    }
+  ]
+}

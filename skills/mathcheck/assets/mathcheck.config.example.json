@@ -1,0 +1,15 @@
+{
+  "assumptions": ["x != 1", "a > 0", "b > 0"],
+  "units_map": {
+    "F": "N",
+    "m": "kg",
+    "a": "m/s^2"
+  },
+  "rtol": 1e-6,
+  "atol": 1e-9,
+  "seed": 42,
+  "samples": 64,
+  "fail_on_error": false,
+  "format": "terminal",
+  "verbose": true
+}

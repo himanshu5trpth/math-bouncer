@@ -1,0 +1,51 @@
+$ mathcheck --version
+Math Bouncer (mathcheck) 0.1.0
+
+$ mathcheck demo --verbose
+Math Bouncer (mathcheck v0.1.0) — Velvet-Rope Equation Desk
+Target  : C:\Users\himan\PycharmProjects\Here I make my Skills\math-bouncer\math-bouncer\examples\paper-derivation\bad_derivation.json [demo]
+Verdict : FAIL [MISSING_ASSUMPTION]
+Summary : PASS=0  FAIL=4  WARNING=0  NOT_RUN=0  UNKNOWN=0
+Bouncer : "Velvet rope stays clipped. Fix the flagged equations, missing assumptions, or unit clashes."
+Units   : {"F": "N", "m": "kg", "v": "m/s"}
+
+Symbol & Domain Registry:
+  - F          unit=N          assumptions=none
+  - a          unit=unmapped   assumptions=a > 0
+  - b          unit=unmapped   assumptions=b > 0
+  - m          unit=kg         assumptions=none
+  - v          unit=m/s        assumptions=none
+  - x          unit=unmapped   assumptions=none
+
+[FAIL   ] S01 Unguarded rational cancellation (x = 1 pole dropped) -> MISSING_ASSUMPTION
+          Expr     : (x^2 - 1) / (x - 1) = x + 1
+          Detail   : Algebraic identity holds away from poles, but denominator(s) can vanish: x - 1 != 0
+          Missing  : x - 1 != 0
+          Witness  : {'x': 1.0} -> LHS=UNDEFINED (Division by zero.), RHS=2.0
+          Doorman  : "Nice shortcut, except your denominator or sign ID is missing."
+          Fix      : Add explicit assumption(s): x - 1 != 0
+[FAIL   ] S02 Principal square root branch slip over reals -> MISSING_ASSUMPTION
+          Expr     : sqrt(x^2) = x
+          Detail   : Identity only holds on a restricted branch; missing domain assumption(s): x >= 0
+          Missing  : x >= 0
+          Witness  : {'x': -1.0} -> LHS=1.0, RHS=-1.0 (|diff|=2)
+          Doorman  : "Nice shortcut, except your denominator or sign ID is missing."
+          Fix      : Add explicit assumption(s): x >= 0
+[FAIL   ] S03 Freshman logarithm linearity fallacy -> COUNTEREXAMPLE_FOUND
+          Expr     : log(a + b) = log(a) + log(b)
+          Detail   : Falsified on sample #1: |LHS - RHS| = 0.548079.
+          Witness  : {'a': 1.0, 'b': 1.37} -> LHS=0.8628899551470398, RHS=0.3148107398400336 (|diff|=0.548079)
+          Doorman  : "Counterexample found at the door. Velvet rope stays clipped."
+          Fix      : Equation fails at the witness assignment; revise the derivation step.
+[FAIL   ] S04 Force-momentum dimensional mismatch -> DIMENSION_MISMATCH
+          Expr     : F = m * v
+          Detail   : Dimensional mismatch: LHS is [M L T^-2] while RHS is [M L T^-1].
+          Units    : [FAIL] DIMENSION_MISMATCH (LHS=[M L T^-2], RHS=[M L T^-1]) — Dimensional mismatch: LHS is [M L T^-2] while RHS is [M L T^-1].
+          Doorman  : "Mixing newtons with momentum? Wrong club, pal."
+          Fix      : Correct the formula factors so LHS and RHS carry identical SI dimensions.
+
+$ mathcheck report examples/paper-derivation/bad_derivation.json --format html --output receipt.html
+Wrote report to C:\Users\himan\AppData\Local\Temp\mathcheck-demo-jijxmsgi\receipt.html
+
+$ mathcheck demo --clean --fail-on-error --quiet
+mathcheck: clean_derivation.json | PASS (PROVED_IN_SCOPE) | PASS=4 FAIL=0 WARN=0 UNKNOWN=0
